@@ -3,6 +3,11 @@
 **Paper:** *Daily mobility shapes unequal mental health benefits of green space*  
 **Sample:** 82,890 census tracts in the contiguous United States (68,220 MSA; 14,670 non-MSA)
 
+> **Large dataset:** `data/analysis_dataset.csv` (~24 MB) is stored on Google Drive
+> rather than in Git. Download it and place it at `data/analysis_dataset.csv`
+> before running the reproduction scripts:
+> https://drive.google.com/file/d/1hhWP_C9G9Z_OLyic__nsF9xvzkWr-Jeb/view?usp=sharing
+
 ---
 
 ## Folder Structure
@@ -12,7 +17,7 @@ mobility_greenspace/
 ├── README.md
 ├── requirements.txt
 ├── data/
-│   ├── analysis_dataset.csv        # 82,905 rows -> 82,890 complete CONUS tracts (24 cols)
+│   ├── analysis_dataset.csv        # Google Drive — see the link above (82,905 rows → 82,890 tracts)
 │   ├── tract_centroids.csv         # Tract lat/lon centroids for KNN spatial weights & Conley SEs
 │   ├── ppt_weekly_mean.parquet     # PRISM county-level precipitation (2SLS IV check)
 │   └── Graphik-Regular.ttf         # Publication figure font (optional)
