@@ -7,10 +7,6 @@
 > rather than in Git. Download it and place it at `data/analysis_dataset.csv`
 > before running the reproduction scripts:
 > https://drive.google.com/file/d/1hhWP_C9G9Z_OLyic__nsF9xvzkWr-Jeb/view?usp=sharing
->
-> The file has 82,905 tract rows. Fifteen lack exposure values and are dropped
-> by `load_analysis_data()`, leaving the 82,890 complete-case tracts used in
-> every analysis.
 
 ---
 
@@ -21,7 +17,7 @@ mobility_greenspace/
 ├── README.md
 ├── requirements.txt
 ├── data/
-│   ├── analysis_dataset.csv        # Google Drive — see above; 82,905 rows, 82,890 complete-case tracts
+│   ├── analysis_dataset.csv        # Google Drive — see above
 │   ├── tract_centroids.csv         # Tract lat/lon centroids for KNN spatial weights & Conley SEs
 │   ├── ppt_weekly_mean.parquet     # PRISM county-level precipitation (2SLS IV check)
 │   └── Graphik-Regular.ttf         # Publication figure font (optional)
