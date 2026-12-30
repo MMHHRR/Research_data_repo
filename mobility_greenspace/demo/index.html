@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Green Gap — residential vs. mobility-based green space</title>
+<meta name="description" content="Interactive map of 82,890 U.S. census tracts: residential green space overstates the green people actually experience in daily life.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111111'/%3E%3Cpath d='M24 8C15 8 10 12 9 18c-.5 3 1.5 4.6 3.6 4.2C15 22 20 18 24 8Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#map">Skip to the map</a>
+
+<header class="site-head" id="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="The Green Gap — back to top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">The Green Gap</span>
+    </a>
+  </div>
+</header>
+
+<main class="app" id="top">
+  <h1 class="visually-hidden">The Green Gap — residential vs. mobility-based green space across 82,890 U.S. census tracts</h1>
+  <div class="wrap">
+    <section class="map-card" id="map" aria-label="Interactive green-space map">
+      <div class="map-controls">
+        <div>
+          <div class="measure-set" id="measure-tabs" role="group" aria-label="Map measure">
+            <button type="button" data-metric="diff" aria-pressed="true">RBE − MBE</button>
+            <button type="button" data-metric="rbe" aria-pressed="false">RBE</button>
+            <button type="button" data-metric="mbe" aria-pressed="false">MBE</button>
+            <button type="button" data-metric="mhlth" aria-pressed="false">Distress</button>
+          </div>
+        </div>
+        <div class="map-controls-right">
+          <div>
+            <div class="unit-set" id="unit-tabs" role="group" aria-label="Map unit">
+              <button type="button" data-unit="tract" aria-pressed="true">Tracts</button>
+              <button type="button" data-unit="state" aria-pressed="false">States</button>
+            </div>
+          </div>
+          <div>
+            <label class="tool-name" for="state-select">State</label>
+            <select id="state-select" aria-label="Zoom to a state">
+              <option value="">All states</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-layout">
+        <div class="map-main">
+          <div class="map-frame">
+            <div class="map-layer" id="map-layer">
+              <svg id="main-map" viewBox="0 0 1000 560" role="img" aria-label="Interactive dot map of census-tract green-space exposure. Choose a measure, then hover or click a tract."></svg>
+              <canvas id="main-canvas" width="2000" height="1120" aria-hidden="true"></canvas>
+            </div>
+            <div class="map-zoom" role="group" aria-label="Map zoom controls">
+              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+              <button type="button" id="zoom-reset" aria-label="Reset to the contiguous United States">US</button>
+            </div>
+            <div class="legend-box" id="main-legend"></div>
+            <div class="map-tip" id="main-tip"></div>
+          </div>
+          <p class="map-note">Each polygon is one of all 82,890 census tracts (11-digit GEOID), not a county; boundaries are simplified for the browser. State view: all 49 state summaries, each built from every tract. Scroll or use + / − to zoom; drag to pan; pick a state to jump to it. Hover for a preview; click to inspect a tract or state and see where it sits in the distribution.</p>
+        </div>
+        <aside class="map-side" id="map-side" aria-live="polite"></aside>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="app-footer">
+  <div class="wrap app-footer-inner">
+    <span>RBE = residential-based exposure · MBE = mobility-based exposure</span>
+    <span>Source: <code>outputs/results.json</code> → <code>demo/data.js</code></span>
+  </div>
+</footer>
+
+<script src="./data.js"></script>
+<script src="./states_geo.js"></script>
+<script src="./tract_shapes.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
